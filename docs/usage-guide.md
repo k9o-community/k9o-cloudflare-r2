@@ -20,7 +20,7 @@ Tasks in order. Each names its goal, what you need first, the steps, how to chec
 
 **Steps**:
 
-1. Build the payload for `put_object`: `account`, `bucket`, `key`, `body` and optionally `contentType`. The body is a UTF-8 string, or base64 for a binary object.
+1. Build the payload for `put_object`: `account`, `bucket`, `key`, `body` and optionally `contentType`. The body is UTF-8 text.
 2. Invoke `put_object` the way your gateway gives for a declared function.
 3. Build the payload for `get_object` (`account`, `bucket`, `key`) and invoke it. The answer holds `body`, `contentType`, `etag` and `size`.
 

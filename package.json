@@ -1,6 +1,6 @@
 {
   "name": "@k9o-ext/cloudflare-r2",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "Cloudflare R2 S3-compatible object storage connector for K9O Extensions.",
   "type": "module",
   "main": "src/main.ts",

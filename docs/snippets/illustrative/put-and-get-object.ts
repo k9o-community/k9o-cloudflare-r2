@@ -6,7 +6,7 @@ type PutObjectPayload = {
   jurisdiction?: "eu" | "fedramp"; // omit for the default endpoint
   bucket: string;
   key: string;
-  body: string; // a UTF-8 string, or base64 for a binary object
+  body: string; // UTF-8 text
   contentType?: string;
 };
 

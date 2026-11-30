@@ -13,7 +13,7 @@ info:
     `account` is the 32-character lowercase hex Cloudflare account id. Each function sends to the account's R2 S3 endpoint
     (`{account}.r2.cloudflarestorage.com`, or the `.eu.` or `.fedramp.` host) through the platform, which signs the request with
     the R2 key pair bound to the `cloudflare-r2` role. Errors carry a `CLOUDFLARE_R2_*` code (src/error.ts).
-  version: "1.0.1"
+  version: "1.0.3"
   contact: { name: Kilimanjaro }
 
 paths: {}
