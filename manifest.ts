@@ -30,7 +30,7 @@ export const manifest: Manifest = {
   manifest_version: MANIFEST_VERSION_V2_LAUNCH,
   slug: "cloudflare-r2",
   name: "Cloudflare R2",
-  version: "1.0.0",
+  version: "1.0.1",
   publisher: { name: "Kilimanjaro", url: "https://kilimanjaro.dev" },
   description:
     "Cloudflare R2 S3-compatible object storage in Pathmaker Workflows: put/get/delete/list objects. Access keys Kibo-encrypted; account-id-pinned endpoint; zero-egress-fee economics.",

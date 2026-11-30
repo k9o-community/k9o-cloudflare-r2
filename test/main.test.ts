@@ -9,7 +9,7 @@ import { CloudflareR2ErrorCode } from "../src/error.ts";
 beforeEach(() => { uninstall(); });
 
 describe("cloudflare-r2 manifest", () => {
-  test("slug + Trailblazer + Free (pricing omitted)", () => {
+  test("slug and plan label", () => {
     expect(manifest.slug).toBe("cloudflare-r2");
     expect(manifest.attribution?.trailblazer).toBeUndefined();
     expect(manifest.pricing).toBeUndefined(); // Free: pricing is omitted (PO RULED 2026-10-21)
