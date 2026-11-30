@@ -28,54 +28,16 @@ Before you start, you need:
 
 ### Example
 
-This builds the payloads for `put_object` and `get_object` and reads the result. The gateway supplies the way to invoke a function. It is `snippets/illustrative/put-and-get-object.ts`.
+Store one text object. The gateway supplies the way to invoke the function. The full code with error handling is in `snippets/illustrative/put-and-get-object.ts`.
 
 Illustrative: shows the shape of the call. Replace the placeholders for your project.
 
 ```ts
-// The payloads for the functions `put_object` and `get_object`, and the handling of their results.
-// The gateway supplies the way to invoke a declared function. This file shows the payloads and the results only.
+// payload for put_object
+{ account: "<account-id>", bucket: "<bucket-name>", key: "hello.txt", body: "Hello", contentType: "text/plain" }
 
-type PutObjectPayload = {
-  account: string; // the 32-character lowercase hex Cloudflare account id
-  jurisdiction?: "eu" | "fedramp"; // omit for the default endpoint
-  bucket: string;
-  key: string;
-  body: string; // UTF-8 text
-  contentType?: string;
-};
-
-type GetObjectPayload = { account: string; jurisdiction?: "eu" | "fedramp"; bucket: string; key: string };
-
-type GetObjectResult = { body: string; contentType: string; etag: string; size: number };
-
-const account = process.env["R2_ACCOUNT_ID"] ?? "";
-
-const put: PutObjectPayload = {
-  account,
-  bucket: "<bucket-name>",
-  key: "reports/<file-name>.txt",
-  body: "<object-content>",
-  contentType: "text/plain",
-};
-
-const get: GetObjectPayload = { account, bucket: put.bucket, key: put.key };
-
-function interpret(result: GetObjectResult): void {
-  console.log("Read", result.size, "bytes, etag", result.etag, "type", result.contentType);
-}
-
-// A refusal arrives as an error with a code.
-function interpretError(error: { code?: string; message?: string }): void {
-  if (error.code === "CLOUDFLARE_R2_VALIDATION_ERROR") {
-    console.error("The payload was refused, nothing was sent:", error.message);
-  } else {
-    console.error(error.code, error.message);
-  }
-}
-
-console.log(JSON.stringify({ put, get }));
-export { interpret, interpretError };
+// answer
+{ etag: "\"<etag>\"" }
 ```
 
 For tasks in order, read the [usage guide](usage-guide.md). For more code, see the [snippets](snippets/illustrative/).
