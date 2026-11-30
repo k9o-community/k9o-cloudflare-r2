@@ -1,0 +1,19 @@
+openapi: "3.1.0"
+info:
+  title: Cloudflare R2
+  description: |
+    This package serves no HTTP routes of its own. Its operations are four sandbox functions declared in manifest.ts
+    (surfaces.background_logic.functions) and served by src/background.ts, invoked by name with a JSON payload:
+
+    - `put_object`: payload `account`, optional `jurisdiction` ("eu" or "fedramp"), `bucket`, `key`, `body` (base64 or UTF-8 string), optional `contentType`.
+    - `get_object`: payload `account`, optional `jurisdiction`, `bucket`, `key`.
+    - `delete_object`: payload `account`, optional `jurisdiction`, `bucket`, `key`.
+    - `list_objects`: payload `account`, optional `jurisdiction`, `bucket`, optional `prefix`, `continuationToken` and `maxKeys`.
+
+    `account` is the 32-character lowercase hex Cloudflare account id. Each function sends to the account's R2 S3 endpoint
+    (`{account}.r2.cloudflarestorage.com`, or the `.eu.` or `.fedramp.` host) through the platform, which signs the request with
+    the R2 key pair bound to the `cloudflare-r2` role. Errors carry a `CLOUDFLARE_R2_*` code (src/error.ts).
+  version: "1.0.0"
+  contact: { name: Kilimanjaro, url: https://kilimanjaro.dev }
+
+paths: {}
